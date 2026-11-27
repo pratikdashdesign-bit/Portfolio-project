@@ -402,7 +402,7 @@ a.tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .cs-cover { margin: clamp(32px, 5vw, 56px) 0 0; }
 .cs-cover img { width: 100%; border-radius: var(--r-lg); border: 0; background: var(--bg-sunk); }
 
-.cs-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding: clamp(64px, 9vw, 120px) 0; }
+.cs-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-block: clamp(64px, 9vw, 120px); }
 .toc { position: sticky; top: 100px; align-self: start; }
 .toc p { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 14px; }
 .toc ol { list-style: none; display: grid; gap: 2px; }
