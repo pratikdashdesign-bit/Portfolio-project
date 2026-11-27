@@ -180,22 +180,10 @@
           </div>
 
           <div class="tile t-photo reveal" style="--d:.08s">
-            <div class="life-head">
-              <p class="mono">Life beyond screens</p>
-              <span class="life-count mono" aria-hidden="true"></span>
-            </div>
-            <!--
-              LIFE PHOTOS
-              Add one <li> per photo (up to 36). Put the image in assets/img/life/
-              and write a short caption in data-caption (place, activity, moment).
-              Desktop shows a 6 x 6 grid, tablet 6 x 2, mobile 2 x 2 with "See all".
-            -->
-            <ul class="life-grid" aria-label="Photos from my life">
-              <li><button type="button" data-caption="Heritage walks"><img src="assets/img/about-1.webp" alt="Pratik in front of a carved stone lattice wall" width="400" height="400" loading="lazy"></button></li>
-              <li><button type="button" data-caption="Coffee stops"><img src="assets/img/about-3.webp" alt="Pratik smiling at a coffee roastery" width="400" height="400" loading="lazy"></button></li>
-              <li><button type="button" data-caption="Outdoors"><img src="assets/img/about-2.webp" alt="Pratik outdoors under a large tree" width="400" height="400" loading="lazy"></button></li>
-            </ul>
-            <button class="life-more btn btn-sm" type="button" aria-expanded="false">See all photos</button>
+            <img class="on" src="assets/img/about-1.webp" alt="Pratik standing in front of a carved stone wall" width="400" height="400" loading="lazy">
+            <img src="assets/img/about-2.webp" alt="Pratik outdoors under a large tree" width="400" height="400" loading="lazy">
+            <img src="assets/img/about-3.webp" alt="Pratik smiling at a coffee roastery" width="400" height="400" loading="lazy">
+            <span class="chip">Pratik Dash · Product Designer</span>
           </div>
 
           <div class="tile t-stat reveal"><b>5<em>+</em></b><span>years designing digital products</span></div>
@@ -272,16 +260,6 @@
       </div>
     </section>
   </main>
-
-  <dialog class="lightbox" aria-label="Photo viewer">
-    <figure>
-      <img src="" alt="">
-      <figcaption></figcaption>
-    </figure>
-    <button class="lb-btn lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button class="lb-btn lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  </dialog>
 
   <script src="assets/js/main.js"></script>
 </body>

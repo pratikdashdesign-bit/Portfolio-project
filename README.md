@@ -23,19 +23,6 @@ Pratik_Dash_Resume.pdf         Resume download
 - **Colours & fonts:** change the variables in `:root` at the top of `assets/css/style.css`.
 - **Images:** add WebP/JPG files to `assets/img/` and reference them from the HTML.
 
-## Adding life photos (About section)
-
-The "Life beyond screens" grid shows 6 x 6 tiles on desktop, 6 x 2 on tablet and 2 x 2 on mobile.
-
-1. Save the photo as a JPG or WebP in `assets/img/life/` (square crops look best; about 800 x 800 px).
-2. In `index.html`, find the `LIFE PHOTOS` comment and add one line per photo:
-
-```html
-<li><button type="button" data-caption="Goa beaches"><img src="assets/img/life/goa.jpg" alt="Sunset at a beach in Goa" width="800" height="800" loading="lazy"></button></li>
-```
-
-Up to 36 photos are shown. Empty tiles fill the rest of the grid automatically.
-
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder:
