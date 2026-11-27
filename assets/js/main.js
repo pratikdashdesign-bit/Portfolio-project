@@ -125,7 +125,7 @@
       photos[idx].classList.remove('on');
       idx = (idx + 1) % photos.length;
       photos[idx].classList.add('on');
-    }, 3800);
+    }, 3000);
   }
 
   /* ---------- Custom cursor ---------- */
