@@ -629,7 +629,3 @@ figcaption { font-family: var(--mono); font-size: 14px; color: var(--fg-3); marg
   .mini { flex-basis: 74vw; }
   .more-ctrl { display: none; }
 }
-
-/* hero intro as plain text */
-.hero-intro { font-size: clamp(16px, 1.3vw, 18px); color: var(--fg-2); }
-.hero-intro strong { color: var(--fg); font-weight: 500; }
