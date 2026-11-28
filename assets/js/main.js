@@ -48,11 +48,6 @@
     ticking = false;
     var y = window.scrollY;
 
-    if (header) {
-      var menuOpen = nav && nav.classList.contains('open');
-      var down = y > lastY && y > 320;
-      header.classList.toggle('hide', down && !menuOpen && !header.contains(document.activeElement));
-    }
     lastY = y;
 
     if (progress) {
@@ -81,6 +76,62 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+
+  /* ---------- Hero badge merges into the top bar while scrolling ---------- */
+  var badge = document.querySelector('.hero-badge');
+  var morphHeader = document.querySelector('.site-header.morph');
+  if (badge && morphHeader) {
+    var brand = morphHeader.querySelector('.brand');
+    var brandImg = brand.querySelector('img');
+    var badgeImg = badge.querySelector('img');
+    var fades = badge.querySelectorAll('.hb-fade');
+    var hi = badge.querySelector('.hb-hi');
+    var dist = 1, dx = 0, hiW = 0;
+    root.classList.add('morph-ready');
+
+    var measure = function () {
+      var y = window.scrollY;
+      badge.style.transform = ''; hi.style.maxWidth = '';
+      hiW = hi.getBoundingClientRect().width;
+      var b = badgeImg.getBoundingClientRect();
+      var t = brandImg.getBoundingClientRect();
+      // vertical travel comes from scrolling itself: the badge reaches the bar after `dist` px
+      dist = Math.max(1, (b.top + y + b.height / 2) - (t.top + t.height / 2));
+      dx = t.left - b.left;
+      morph();
+    };
+
+    var morph = function () {
+      var p = Math.min(Math.max(window.scrollY / dist, 0), 1);
+      morphHeader.style.setProperty('--p', p.toFixed(3));
+      if (reduce) {
+        badge.style.opacity = p >= 1 ? '0' : '1';
+        brand.classList.toggle('brand-on', p >= 1);
+        return;
+      }
+      // glide sideways onto the bar's logo
+      badge.style.transform = 'translate3d(' + (dx * p) + 'px,0,0)';
+      // "Hi, I'm" shrinks away so "Pratik" lands where the bar's name sits; the job title fades
+      var f = Math.max(0, 1 - p / 0.6);
+      fades.forEach(function (el) { el.style.opacity = f.toFixed(3); });
+      hi.style.maxWidth = (hiW * f).toFixed(2) + 'px';
+      var hand = Math.min(Math.max((p - 0.85) / 0.15, 0), 1);
+      badge.style.opacity = (1 - hand).toFixed(3);
+      badge.style.setProperty('--chip-bg', (1 - p).toFixed(3));
+      brand.classList.toggle('brand-on', hand > 0.5);
+      brand.style.opacity = hand.toFixed(3);
+    };
+
+    var mTick = false;
+    window.addEventListener('scroll', function () {
+      if (mTick) return; mTick = true;
+      requestAnimationFrame(function () { mTick = false; morph(); });
+    }, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+  }
 
   /* ---------- Reveal on scroll ---------- */
   var reveals = document.querySelectorAll('.reveal');

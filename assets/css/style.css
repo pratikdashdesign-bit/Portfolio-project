@@ -116,7 +116,7 @@ a { color: inherit; }
   transition: transform .5s var(--ease);
   view-transition-name: site-header;
 }
-.site-header.hide .wrap { transform: translateY(-140%); }
+
 
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap; letter-spacing: -.01em; }
 .brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
@@ -629,3 +629,23 @@ figcaption { font-family: var(--mono); font-size: 14px; color: var(--fg-3); marg
   .mini { flex-basis: 74vw; }
   .more-ctrl { display: none; }
 }
+
+/* ---------- Hero badge -> top bar merge (home page) ---------- */
+.site-header.morph .wrap { position: relative; isolation: isolate; background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.site-header.morph .wrap::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--glass); border: 1px solid var(--glass-line);
+  backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, var(--shadow);
+  opacity: clamp(0, calc((var(--p, 1) - .8) * 5), 1);
+}
+.morph-ready .site-header.morph .brand { opacity: 0; pointer-events: none; }
+.morph-ready .site-header.morph .brand.brand-on { pointer-events: auto; }
+.morph-ready .site-header.morph .brand:focus-visible { opacity: 1 !important; }
+.hero-badge { transform-origin: 0 50%; will-change: transform, opacity; position: relative; z-index: 51; background: rgba(255, 255, 255, 0); }
+.hero-badge::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--glass); border: 1px solid var(--glass-line); opacity: var(--chip-bg, 1); z-index: -1; }
+.hero-badge { border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hero-badge img { width: 36px; height: 36px; }
+.hero-badge strong { font-size: 15px; letter-spacing: -.01em; }
+.hb-hi { display: inline-block; overflow: hidden; white-space: pre; vertical-align: bottom; }
+.hb-fade { transition: none; }
