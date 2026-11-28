@@ -128,6 +128,71 @@
     }, 3000);
   }
 
+  /* ---------- More work: sideways scroller ---------- */
+  var track = document.querySelector('.mini-track');
+  if (track) {
+    var bar = document.querySelector('.more-progress i');
+    var btns = document.querySelectorAll('.more-btn');
+    var syncMore = function () {
+      var max = track.scrollWidth - track.clientWidth;
+      var ratio = track.clientWidth / track.scrollWidth;
+      if (bar) {
+        bar.style.width = (Math.min(ratio, 1) * 100) + '%';
+        var pos = max > 0 ? track.scrollLeft / max : 0;
+        bar.style.transform = 'translateX(' + (pos * (1 / Math.min(ratio, 1) - 1) * 100) + '%)';
+      }
+      btns.forEach(function (b) {
+        var dir = Number(b.getAttribute('data-dir'));
+        b.disabled = dir < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max - 2;
+      });
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = track.querySelector('.mini');
+        var step = card ? card.getBoundingClientRect().width + 16 : 300;
+        track.scrollBy({ left: Number(b.getAttribute('data-dir')) * step, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', syncMore, { passive: true });
+    window.addEventListener('resize', syncMore);
+    syncMore();
+
+    // drag to scroll with a mouse
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) { moved = true; track.classList.add('dragging'); }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      setTimeout(function () { track.classList.remove('dragging'); }, 0);
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') track.scrollBy({ left: 300, behavior: 'smooth' });
+      if (e.key === 'ArrowLeft') track.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Thumbnail videos: play only while visible ---------- */
+  var vids = document.querySelectorAll('.project-media video');
+  if (vids.length && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting && !reduce) { v.preload = 'auto'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); vio.observe(v); });
+  }
+
   /* ---------- Custom cursor ---------- */
   var cursor = document.querySelector('.cursor');
   if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {

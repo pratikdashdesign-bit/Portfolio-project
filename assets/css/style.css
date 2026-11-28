@@ -560,3 +560,72 @@ figcaption { font-family: var(--mono); font-size: 12px; color: var(--fg-3); marg
   .dev-laptop { width: 74cqw; }
   .dev-browser { width: 70cqw; }
 }
+
+/* ---------- Wide conversation flows (scroll sideways) ---------- */
+.hscroll-fig { margin: 28px 0; }
+.hscroll { overflow-x: auto; overflow-y: hidden; border-radius: var(--r); border: 1px solid var(--line); background: #3a3a38; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.hscroll img { height: clamp(320px, 46vw, 560px); width: auto; max-width: none; border: 0; border-radius: 0; }
+.hscroll-fig figcaption span { color: var(--accent); }
+
+/* ---------- KYC phones + prototype video ---------- */
+.kyc-phones { grid-template-columns: repeat(3, minmax(0, 220px)); margin-top: 24px; }
+.kyc-phones img { border: 6px solid #141414; border-radius: 30px; }
+@media (max-width: 560px) { .kyc-phones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .kyc-phones img { border-width: 4px; border-radius: 18px; } }
+.video-phone { width: min(320px, 80%); margin: 28px 0; border: 10px solid #141414; border-radius: 44px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
+.video-phone video { display: block; width: 100%; height: auto; }
+
+/* ---------- More thumbnail backdrops ---------- */
+.mock-green { background: linear-gradient(160deg, #ddf5e3 0%, #8fd6a6 100%); }
+.mock-lilac { background: linear-gradient(160deg, #efe6ff 0%, #c2a8ff 100%); }
+.dev-phone video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.dev-chat { display: flex; align-items: center; gap: 4cqw; margin-top: 4%; }
+.dev-widget { width: 40cqw; aspect-ratio: 649 / 870; border-radius: 2cqw; overflow: hidden; background: #fff; box-shadow: 0 3cqw 6cqw -2cqw rgba(0, 60, 20, .35); }
+.dev-widget img { object-fit: cover; object-position: top; }
+.dev-chat .dev-phone { transform: translateY(-6%); }
+@media (max-width: 860px) {
+  .dev-chat { margin-top: 0; }
+  .dev-widget { width: 32cqw; }
+}
+
+/* AI Lab tile now spans the full bento width */
+.t-lab-wide { grid-column: 1 / -1; min-height: 320px; }
+
+/* ---------- More work: small cards that scroll sideways ---------- */
+.more .section-head { margin-bottom: clamp(24px, 3vw, 36px); }
+.more-ctrl { display: flex; gap: 8px; }
+.more-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; display: grid; place-items: center; transition: background .2s, opacity .2s; }
+.more-btn:hover { background: var(--line); }
+.more-btn:disabled { opacity: .35; cursor: default; }
+.more-btn svg { width: 18px; height: 18px; }
+
+.mini-track {
+  --edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  list-style: none; display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: var(--edge);
+  padding: 4px var(--edge) 12px; scrollbar-width: none; cursor: grab;
+}
+.mini-track::-webkit-scrollbar { display: none; }
+.mini-track.dragging { cursor: grabbing; scroll-snap-type: none; }
+.mini-track.dragging a { pointer-events: none; }
+.mini { flex: 0 0 clamp(240px, calc((min(100vw, var(--max)) - 2 * var(--gutter) - 3 * 16px) / 3.4), 360px); scroll-snap-align: start; }
+.mini > a, .mini-inner { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; border-radius: var(--r-lg); overflow: hidden; background: var(--bg-raised); border: 1px solid var(--line); transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
+.mini > a:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+.mini-media { aspect-ratio: 4 / 3; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.mini-media.mock { container-type: inline-size; }
+.mini-media .dev-browser { width: 80cqw; margin-top: 8%; }
+.mini-soon { background: repeating-linear-gradient(135deg, var(--bg-sunk) 0 12px, transparent 12px 24px); color: var(--fg-3); }
+.mini-soon svg { width: 44px; height: 44px; }
+.mini-soon .badge { position: absolute; top: 14px; left: 14px; }
+.mini-ask { background: var(--fg); color: var(--bg); padding: 24px; align-items: flex-end; justify-content: flex-start; }
+.mini-ask span { font-size: clamp(20px, 2vw, 26px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.mini-cta:hover .mini-ask { background: var(--accent); color: #fff; }
+.mini-ask { transition: background .3s, color .3s; }
+.mini-body { padding: 18px 20px 22px; display: grid; gap: 6px; }
+.mini-body h3 { font-weight: 500; font-size: 20px; letter-spacing: -0.03em; line-height: 1.15; }
+.mini-body p { font-size: 14px; color: var(--fg-2); line-height: 1.55; }
+.more-progress { height: 2px; background: var(--line); margin-top: 20px; border-radius: 2px; overflow: hidden; }
+.more-progress i { display: block; height: 100%; width: 30%; background: var(--fg); border-radius: 2px; transform-origin: 0 50%; transition: transform .2s; }
+@media (max-width: 640px) {
+  .mini { flex-basis: 74vw; }
+  .more-ctrl { display: none; }
+}
