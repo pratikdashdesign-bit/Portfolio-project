@@ -14,7 +14,8 @@
     cd tools && npm install
     npx playwright install chromium   # only if you have no Chromium for Playwright
     (from the project root) python3 -m http.server 8765
-    cd tools && npm run check
+    cd tools && npm run check                 # variant A
+    cd tools && PALETTE=cobalt npm run check  # variant B
   A report is written to tools/report/a11y-report.md. Exit code 1 means something failed.
 */
 const { chromium } = require('playwright');
@@ -22,6 +23,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = process.env.BASE_URL || 'http://localhost:8765';
+const PALETTE = process.env.PALETTE || '';   // '' = variant A (Sunny ink), 'cobalt' = variant B
 const PAGES = ['/', '/work/data-governance.html', '/work/bajaj-health-insurance.html', '/work/nyay-setu.html', '/work/kyc-journey.html', '/work/colrows.html'];
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -69,13 +71,14 @@ async function ownContrast(page) {
 
 (async () => {
   const browser = await chromium.launch();
-  const lines = ['# Accessibility and contrast report', '', `Checked ${new Date().toISOString()} against ${BASE}`, ''];
+  const lines = ['# Accessibility and contrast report', '', `Checked ${new Date().toISOString()} against ${BASE}, palette: ${PALETTE || 'A (Sunny ink)'}`, ''];
   let failures = 0;
 
   for (const p of PAGES) {
     for (const scheme of ['light', 'dark']) {
       for (const [w, h, label] of [[1280, 900, 'desktop'], [375, 812, 'phone']]) {
         const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: scheme });
+        if (PALETTE) await page.addInitScript(v => { try { localStorage.setItem('palette', v); } catch (e) {} }, PALETTE);
         await page.goto(BASE + p, { waitUntil: 'networkidle' });
         await settle(page);
         const issues = [];

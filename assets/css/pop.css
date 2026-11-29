@@ -339,3 +339,56 @@ video:focus-visible, video:focus-within { outline: 3px solid var(--cobalt); outl
 .proc.play ~ * , .mock:has(.proc.play) > div:not(.proc) { animation: proc-final 2.6s linear; }
 @keyframes proc-final { 0%, 84% { transform: scale(.94); } 100% { transform: none; } }
 @media (max-width: 520px) { .proc-steps span { font-size: 11px; padding: 5px 8px; } }
+
+/* ==========================================================================
+   Colour variants — no red/orange on anything clickable.
+   A "Sunny ink" is the default. B "Cobalt" is <html data-palette="cobalt">.
+   --orange is now just the 5th decoration colour (no longer orange).
+   ========================================================================== */
+:root {
+  --orange: #5cc8ff;                       /* A: sky replaces the old orange decoration */
+  --accent: #ffd43b;
+  --accent-ink: #2238d9;                   /* small coloured labels */
+  --cta-bg: var(--fg); --cta-fg: var(--bg);
+  --cta-hover-bg: #ffd43b; --cta-hover-fg: #141414;
+  --cta-solid: #141414; --cta-solid-fg: #ffffff;   /* same in both themes (inside the game phone) */
+  --contact-bg: #ffd43b; --contact-fg: #141414;
+  --board: #2f4bff; --board-fg: #ffffff;
+}
+:root[data-theme-active="dark"] { --accent-ink: #a9b8ff; }
+
+:root[data-palette="cobalt"] {
+  --orange: #c8f169;                       /* lime */
+  --pink: #c4b2ff;                         /* lilac */
+  --mint: #8fd8ff;                         /* sky */
+  --accent: #c8f169;
+  --accent-ink: #2238d9;
+  --cta-bg: #2f4bff; --cta-fg: #ffffff;
+  --cta-hover-bg: #1b30c9; --cta-hover-fg: #ffffff;
+  --cta-solid: #2f4bff; --cta-solid-fg: #ffffff;
+  --contact-bg: #2f4bff; --contact-fg: #ffffff;
+  --board: #c4b2ff; --board-fg: #141414;
+}
+:root[data-palette="cobalt"][data-theme-active="dark"] { --accent-ink: #a9b8ff; }
+
+/* calls to action */
+.btn-primary, .btn-primary:hover, .bs-actions .btn-primary { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--ol); }
+.btn-primary:hover, .bs-actions .btn-primary:hover { background: var(--cta-hover-bg); color: var(--cta-hover-fg); }
+.arrow-btn { background: var(--cta-bg); color: var(--cta-fg); }
+.project:hover .arrow-btn { background: var(--cta-hover-bg); color: var(--cta-hover-fg); }
+.bs-piece.p-btn, .bs-slot[data-slot="btn"].filled { background: var(--cta-solid); color: var(--cta-solid-fg); }
+.bs-slot[data-slot="btn"] a { color: var(--cta-solid-fg); }
+.eyebrow .dot, .pull::before { color: var(--accent-ink); }
+
+/* game board */
+.bs { background: var(--board); }
+.bs-hint { color: var(--board-fg); }
+
+/* contact */
+.contact { background: var(--contact-bg); color: var(--contact-fg); }
+.contact .eyebrow, .contact-mail, .contact-mail:hover, .site-footer, .site-footer a:hover { color: var(--contact-fg); }
+.site-footer { border-top-color: var(--contact-fg); }
+.big-name { -webkit-text-stroke-color: var(--contact-fg); }
+.contact .btn-primary, .contact .btn-primary:hover { background: #141414; color: #fff; }
+:root[data-palette="cobalt"] .contact .btn-primary, :root[data-palette="cobalt"] .contact .btn-primary:hover { background: #ffd43b; color: #141414; }
+:root[data-palette="cobalt"] .contact::after { background-image: radial-gradient(rgba(255, 255, 255, .2) 1.5px, transparent 1.7px); }

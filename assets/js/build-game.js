@@ -37,7 +37,7 @@
 
   function confetti() {
     if (reduce) return;
-    var colors = ['#ff5a1f', '#ffd43b', '#ff5fa2', '#2fd08c', '#ffffff'];
+    var colors = ['#5cc8ff', '#ffd43b', '#ff5fa2', '#2fd08c', '#ffffff'];
     conf.innerHTML = '';
     for (var i = 0; i < 36; i++) {
       var c = document.createElement('i');
