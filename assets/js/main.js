@@ -53,7 +53,16 @@
     ticking = false;
     var y = window.scrollY;
 
-    lastY = y;
+    // Focus mode: the bar fades out while reading down the page and comes back
+    // on scroll up, near the top, when the mouse nears the top edge, or on keyboard focus.
+    if (header) {
+      var menuOpen = nav && nav.classList.contains('open');
+      var dy = y - lastY;
+      if (y < 160 || menuOpen || header.contains(document.activeElement)) header.classList.remove('nav-away');
+      else if (dy > 6) header.classList.add('nav-away');
+      else if (dy < -6) header.classList.remove('nav-away');
+    }
+    if (Math.abs(y - lastY) > 6 || y < 160) lastY = y;
 
     if (progress) {
       var h = document.documentElement.scrollHeight - window.innerHeight;
@@ -80,6 +89,10 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+  if (header) {
+    header.addEventListener('focusin', function () { header.classList.remove('nav-away'); });
+    document.addEventListener('mousemove', function (e) { if (e.clientY < 96) header.classList.remove('nav-away'); }, { passive: true });
+  }
 
   /* ---------- Hero badge merges into the top bar while scrolling ---------- */
   var badge = document.querySelector('.hero-badge');
