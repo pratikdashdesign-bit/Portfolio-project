@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pratik Dash — Product Designer</title>
   <meta name="description" content="Pratik Dash is a UI/UX and product designer with 5+ years crafting AI-driven, fintech and enterprise digital experiences.">
-  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Pratik Dash — Product Designer">
   <meta property="og:description" content="UI/UX & product designer crafting AI-driven, fintech and enterprise experiences.">
   <meta property="og:image" content="assets/img/dg-card.webp">
@@ -14,8 +14,9 @@
   <script>(function(){var d=document.documentElement;d.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pop.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +52,8 @@
     <!-- ===== HERO ===== -->
     <section class="hero" id="top">
       <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="wrap">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
         <div class="hero-meta fade-up" style="--d:.1s">
           <span class="chip hero-badge"><img src="assets/img/pratik-avatar.webp" alt="" width="36" height="36"><span><span class="hb-fade hb-hi">Hi, I'm </span><strong>Pratik</strong><span class="hb-fade hb-rest"> — UI/UX &amp; Product Designer</span></span></span>
           <span class="mono">5+ years · AI · Fintech · Enterprise</span>
@@ -66,11 +68,42 @@
         <div class="hero-foot">
           <p class="fade-up" style="--d:.13s">A UI/UX &amp; product designer crafting AI-driven, fintech and enterprise digital experiences — blending data-driven design with deep user empathy to build products people actually love to use.</p>
           <div class="actions fade-up" style="--d:.16s">
-            <a class="btn btn-primary" href="#work">See the work
+            <a class="btn btn-primary" href="#work">Skip to the work
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn" href="#contact">Get in touch</a>
           </div>
+        </div>
+        </div>
+
+        <!-- Build the screen: drag three pieces into the phone. Keyboard: Enter on a piece. -->
+        <div class="bs fade-up" style="--d:.2s" role="group" aria-labelledby="bs-title">
+          <div class="bs-top">
+            <span class="bs-tag" id="bs-title">Mini game · Build the screen</span>
+            <span class="bs-status" aria-live="polite">0 of 3 placed</span>
+          </div>
+          <div class="bs-board">
+            <div class="bs-phone" aria-label="Phone screen with three empty slots">
+              <div class="bs-slot" data-slot="nav">Nav</div>
+              <div class="bs-slot" data-slot="img">Image</div>
+              <div class="bs-slot" data-slot="btn">Button</div>
+            </div>
+            <div class="bs-pieces">
+              <button class="bs-piece p-btn" type="button" data-p="btn" aria-label="Button piece. Press Enter to place it">See my work</button>
+              <button class="bs-piece p-nav" type="button" data-p="nav" aria-label="Nav piece. Press Enter to place it">≡ Pratik</button>
+              <button class="bs-piece p-img" type="button" data-p="img" aria-label="Photo piece. Press Enter to place it" style="background-image:url(assets/img/about-1.webp)"></button>
+            </div>
+          </div>
+          <div class="bs-foot">
+            <p class="bs-hint">Drag each piece into its slot in the phone.</p>
+            <div class="bs-actions">
+              <a class="btn btn-primary bs-enter" href="#work" hidden>Enter portfolio
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <button class="btn bs-again" type="button" hidden>Play again</button>
+            </div>
+          </div>
+          <div class="bs-confetti" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -332,5 +365,6 @@
   </main>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/build-game.js"></script>
 </body>
 </html>

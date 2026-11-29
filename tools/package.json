@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-a11y-check",
+  "private": true,
+  "description": "Accessibility and contrast checker for every page, in light and dark mode.",
+  "scripts": {
+    "check": "node check-a11y.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2"
+  }
+}
