@@ -8,7 +8,10 @@
   function stored() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
   function applyTheme(t) {
     if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
-    root.setAttribute('data-theme-active', t || (media.matches ? 'dark' : 'light'));
+    var active = t || (media.matches ? 'dark' : 'light');
+    root.setAttribute('data-theme-active', active);
+    var label = active === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    document.querySelectorAll('.theme-toggle').forEach(function (b) { b.setAttribute('aria-label', label); b.setAttribute('data-tip', label); });
   }
   applyTheme(stored());
   if (media.addEventListener) media.addEventListener('change', function () { applyTheme(stored()); });
@@ -25,11 +28,13 @@
   /* ---------- Mobile menu ---------- */
   var menuBtn = document.querySelector('.menu-btn');
   var nav = document.querySelector('.nav');
-  function closeMenu() { if (!nav) return; nav.classList.remove('open'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false'); }
+  function closeMenu() { if (!nav) return; nav.classList.remove('open'); if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); menuBtn.setAttribute('data-tip', 'Open menu'); } }
   if (menuBtn && nav) {
     menuBtn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.setAttribute('data-tip', open ? 'Close menu' : 'Open menu');
     });
     nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
     document.addEventListener('keydown', function (e) {
@@ -66,10 +71,9 @@
           p = Math.min(Math.max(1 - dist / card.offsetHeight, 0), 1);
         }
         card.style.transform = p ? 'scale(' + (1 - p * 0.06) + ')' : '';
-        card.style.filter = p ? 'brightness(' + (1 - p * 0.25) + ')' : '';
       }
     } else {
-      cards.forEach(function (c) { c.style.transform = ''; c.style.filter = ''; });
+      cards.forEach(function (c) { c.style.transform = ''; });
     }
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
@@ -86,12 +90,14 @@
     var badgeImg = badge.querySelector('img');
     var fades = badge.querySelectorAll('.hb-fade');
     var hi = badge.querySelector('.hb-hi');
+    var nameEl = badge.querySelector('strong');
+    var rest = badge.querySelector('.hb-rest');
     var dist = 1, dx = 0, hiW = 0;
     root.classList.add('morph-ready');
 
     var measure = function () {
       var y = window.scrollY;
-      badge.style.transform = ''; hi.style.maxWidth = '';
+      badge.style.transform = ''; nameEl.style.transform = ''; rest.style.transform = '';
       hiW = hi.getBoundingClientRect().width;
       var b = badgeImg.getBoundingClientRect();
       var t = brandImg.getBoundingClientRect();
@@ -114,7 +120,8 @@
       // "Hi, I'm" shrinks away so "Pratik" lands where the bar's name sits; the job title fades
       var f = Math.max(0, 1 - p / 0.6);
       fades.forEach(function (el) { el.style.opacity = f.toFixed(3); });
-      hi.style.maxWidth = (hiW * f).toFixed(2) + 'px';
+      var shift = 'translate3d(' + (-hiW * (1 - f)).toFixed(2) + 'px,0,0)';
+      nameEl.style.transform = shift; rest.style.transform = shift;
       var hand = Math.min(Math.max((p - 0.85) / 0.15, 0), 1);
       badge.style.opacity = (1 - hand).toFixed(3);
       badge.style.setProperty('--chip-bg', (1 - p).toFixed(3));
