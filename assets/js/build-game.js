@@ -53,6 +53,7 @@
 
   function place(p) {
     if (p.classList.contains('placed')) return;
+    var hadFocus = document.activeElement === p;
     p.style.transform = '';
     p.classList.add('placed');
     p.setAttribute('tabindex', '-1');
@@ -62,14 +63,14 @@
     if (placed < 3) {
       status.textContent = placed + ' of 3 placed';
       var next = pieces.filter(function (x) { return !x.classList.contains('placed'); })[0];
-      if (next && document.activeElement === p) next.focus();
+      if (next && hadFocus) next.focus();
     } else {
       status.textContent = 'Screen built!';
       hint.textContent = "Nice. That's how I work: piece by piece, for people.";
       enter.hidden = false; again.hidden = false;
       game.classList.add('bs-win');
       confetti();
-      if (document.activeElement === p || document.activeElement === document.body) enter.focus();
+      if (hadFocus || document.activeElement === document.body) enter.focus();
     }
   }
 
@@ -125,4 +126,50 @@
     p.addEventListener('pointercancel', end);
     p.addEventListener('click', function (e) { if (e.detail === 0) place(p); }); // Enter / Space
   });
+})();
+
+/* Game pop-up: "Play a game" opens it; close button, Esc or a click outside closes it.
+   Winning and pressing "Enter portfolio" closes it and jumps to the work. */
+(function () {
+  var dlg = document.querySelector('.game-dlg');
+  var openers = document.querySelectorAll('[data-open-game]');
+  if (!dlg || !dlg.showModal) { openers.forEach(function (b) { b.hidden = true; }); return; }
+  var last = null;
+  openers.forEach(function (b) {
+    b.addEventListener('click', function () {
+      last = b; dlg.showModal();
+      var first = dlg.querySelector('.bs-piece:not(.placed)') || dlg.querySelector('.bs-enter');
+      if (first) first.focus();
+    });
+  });
+  dlg.querySelector('.dlg-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // backdrop
+  dlg.addEventListener('close', function () { if (last) last.focus(); });
+  dlg.querySelector('.bs-enter').addEventListener('click', function (e) {
+    e.preventDefault(); last = null; dlg.close();
+    var w = document.getElementById('work'); if (w) w.scrollIntoView();
+    var h = w && w.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
+})();
+
+/* Hero dots drift gently away from the cursor and brighten around it. */
+(function () {
+  var hero = document.querySelector('.hero'), dots = document.querySelector('.hero-dots');
+  if (!hero || !dots || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover)').matches) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  function tick() {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    dots.style.setProperty('--dx', (cx * -14).toFixed(2) + 'px');
+    dots.style.setProperty('--dy', (cy * -14).toFixed(2) + 'px');
+    raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) ? requestAnimationFrame(tick) : 0;
+  }
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+    dots.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    dots.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    dots.classList.add('lit');
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+  hero.addEventListener('pointerleave', function () { tx = ty = 0; dots.classList.remove('lit'); if (!raf) raf = requestAnimationFrame(tick); });
 })();

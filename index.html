@@ -52,6 +52,7 @@
 
     <!-- ===== HERO ===== -->
     <section class="hero" id="top">
+      <div class="hero-dots" aria-hidden="true"></div>
       <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -69,47 +70,18 @@
         <div class="hero-foot">
           <p class="fade-up" style="--d:.13s">A UI/UX &amp; product designer crafting AI-driven, fintech and enterprise digital experiences — blending data-driven design with deep user empathy to build products people actually love to use.</p>
           <div class="actions fade-up" style="--d:.16s">
-            <a class="btn btn-primary" href="#work">Skip to the work
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <button class="btn btn-primary" type="button" data-open-game aria-haspopup="dialog">Play a game
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+            </button>
+            <a class="btn" href="#work">Skip to the work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn" href="#contact">Get in touch</a>
           </div>
         </div>
         </div>
 
         <p class="hero-clients fade-up" style="--d:.18s">Projects for <b>ZS Associates</b> · <b>Bajaj Finserv</b> · <b>Bajaj Finance</b> · <b>Infosys Consulting</b></p>
 
-        <div class="hero-or fade-up" style="--d:.2s" aria-hidden="true"><span>or build your way in</span></div>
-
-        <!-- Build the screen: drag three pieces into the phone. Keyboard: Enter on a piece. -->
-        <div class="bs fade-up" style="--d:.2s" role="group" aria-labelledby="bs-title">
-          <div class="bs-top">
-            <span class="bs-tag" id="bs-title">Mini game · Build the screen</span>
-            <span class="bs-status" aria-live="polite">0 of 3 placed</span>
-          </div>
-          <div class="bs-board">
-            <div class="bs-phone" aria-label="Phone screen with three empty slots">
-              <div class="bs-slot" data-slot="nav">Nav</div>
-              <div class="bs-slot" data-slot="img">Image</div>
-              <div class="bs-slot" data-slot="btn">Button</div>
-            </div>
-            <div class="bs-pieces">
-              <button class="bs-piece p-btn" type="button" data-p="btn" aria-label="Button piece. Press Enter to place it">See my work</button>
-              <button class="bs-piece p-nav" type="button" data-p="nav" aria-label="Nav piece. Press Enter to place it">≡ Pratik</button>
-              <button class="bs-piece p-img" type="button" data-p="img" aria-label="Photo piece. Press Enter to place it" style="background-image:url(assets/img/about-1.webp)"></button>
-            </div>
-          </div>
-          <div class="bs-foot">
-            <p class="bs-hint">Drag each piece into its slot in the phone.</p>
-            <div class="bs-actions">
-              <a class="btn btn-primary bs-enter" href="#work" hidden>Enter portfolio
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <button class="btn bs-again" type="button" hidden>Play again</button>
-            </div>
-          </div>
-          <div class="bs-confetti" aria-hidden="true"></div>
-        </div>
       </div>
     </section>
 
@@ -368,6 +340,42 @@
       </div>
     </section>
   </main>
+
+  <!-- Game pop-up, opened by "Play a game" in the hero -->
+  <dialog class="game-dlg" aria-labelledby="bs-title">
+    <button class="dlg-close" type="button" aria-label="Close game" data-tip="Close game">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <!-- Build the screen: drag three pieces into the phone. Keyboard: Enter on a piece. -->
+    <div class="bs">
+      <div class="bs-top">
+        <span class="bs-tag" id="bs-title">Mini game · Build the screen</span>
+        <span class="bs-status" aria-live="polite">0 of 3 placed</span>
+      </div>
+      <div class="bs-board">
+        <div class="bs-phone" aria-label="Phone screen with three empty slots">
+          <div class="bs-slot" data-slot="nav">Nav</div>
+          <div class="bs-slot" data-slot="img">Image</div>
+          <div class="bs-slot" data-slot="btn">Button</div>
+        </div>
+        <div class="bs-pieces">
+          <button class="bs-piece p-btn" type="button" data-p="btn" aria-label="Button piece. Press Enter to place it">See my work</button>
+          <button class="bs-piece p-nav" type="button" data-p="nav" aria-label="Nav piece. Press Enter to place it">≡ Pratik</button>
+          <button class="bs-piece p-img" type="button" data-p="img" aria-label="Photo piece. Press Enter to place it" style="background-image:url(assets/img/about-1.webp)"></button>
+        </div>
+      </div>
+      <div class="bs-foot">
+        <p class="bs-hint">Drag each piece into its slot in the phone.</p>
+        <div class="bs-actions">
+          <a class="btn btn-primary bs-enter" href="#work" hidden>Enter portfolio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn bs-again" type="button" hidden>Play again</button>
+        </div>
+      </div>
+      <div class="bs-confetti" aria-hidden="true"></div>
+    </div>
+  </dialog>
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/build-game.js"></script>
