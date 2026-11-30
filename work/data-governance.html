@@ -52,14 +52,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           Back to all work
         </a>
-        <p class="eyebrow">Executive Dashboard · ZS Associates · 2025–2026</p>
+        <p class="eyebrow">Executive dashboard · Global pharma client · ZS Associates · 2025–2026</p>
         <h1>Data Governance Maturity Model</h1>
-        <p class="cs-lead">An executive dashboard that translates complex data governance maturity across business units into actionable, at-a-glance insights — designed for leadership at a global pharma client.</p>
+        <p class="cs-lead">A global pharma company had its data governance framework on paper, in a 19-slide PowerPoint, but no way to see where each business unit stood or what to improve next. As the only designer on the team, I turned it into an executive dashboard in one month, refined it over 3–4 rounds of client feedback, and handed the final prototype to the development team to build.</p>
         <dl class="cs-meta">
-          <div><dt>Role</dt><dd>UI/UX Designer (end-to-end)</dd></div>
-          <div><dt>Timeline</dt><dd>1 month</dd></div>
-          <div><dt>Tools</dt><dd>Figma, pen &amp; paper, stakeholder interviews</dd></div>
-          <div><dt>Deliverable</dt><dd>High-fidelity interactive dashboard</dd></div>
+          <div><dt>My role</dt><dd>Only designer: framework audit, information architecture, UI and prototype</dd></div>
+          <div><dt>Company</dt><dd>ZS Associates, for a global pharma client</dd></div>
+          <div><dt>Timeline</dt><dd>1 month · 3–4 feedback rounds</dd></div>
+          <div><dt>Delivered</dt><dd>Interactive Figma prototype, handed off to developers</dd></div>
+          <div><dt>Tools</dt><dd>Figma, pen &amp; paper</dd></div>
         </dl>
         <figure class="cs-cover">
           <img style="view-transition-name:cover-dg" src="../assets/img/dg-hero.webp" alt="Data Governance Maturity Model dashboard overview" width="1600" height="1251">
@@ -71,163 +72,162 @@
       <aside class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
-          <li><a href="#brief">The brief</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#audit">Discovery &amp; audit</a></li>
-          <li><a href="#pillars">Six pillars</a></li>
-          <li><a href="#stages">Maturity stages</a></li>
-          <li><a href="#decisions">Design decisions</a></li>
-          <li><a href="#screens">Final screens</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#constraints">Constraints</a></li>
+          <li><a href="#learned">What I learned</a></li>
+          <li><a href="#model">The model</a></li>
+          <li><a href="#decisions">Key decisions</a></li>
+          <li><a href="#iterations">Iterations</a></li>
+          <li><a href="#solution">Solution</a></li>
           <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#reflection">Reflection</a></li>
         </ol>
       </aside>
 
       <article class="cs-body">
-        <section id="brief">
-          <span class="label">The brief</span>
-          <h2>Leadership had the data. They didn't have visibility.</h2>
-          <p>A global pharmaceutical client — operating across R&amp;D, Commercial, Global Functions and GSC — needed a way to monitor their data governance health. Leadership was navigating a <strong>19-page static PowerPoint every quarter</strong>, manually cross-referencing tables to understand whether their data was compliant, well-governed and moving in the right direction.</p>
-          <p>Decisions that should take seconds were taking hours. I was brought in as the sole UI/UX designer to turn that document into a living, executive-ready digital product.</p>
+        <section id="problem">
+          <span class="label">Problem</span>
+          <h2>The client had a governance framework, but no way to act on it.</h2>
+          <p><strong>Data governance is the set of rules, owners and checks that keep a company's data accurate, secure and compliant.</strong> This client had defined theirs in a 19-slide PowerPoint: six pillars, five maturity stages and dozens of KPIs, across four business units: R&amp;D, Commercial, Global Functions and Global Supply Chain.</p>
+          <p>The framework described what good looks like. It didn't show where each unit stood today, where the biggest gaps were, or what to fix first, so improvement was hard to prioritise and hard to track. The client wanted to put the framework into practice. My job was to turn it into a product leaders could use.</p>
         </section>
 
-        <section id="approach">
-          <span class="label">My approach</span>
-          <h2>One question became the design principle.</h2>
-          <p>I started with a full audit of the technical framework — not just reading it, but mapping every KPI, its business intent, and what maturity signal it was trying to surface. Through stakeholder interviews, I identified the real question leadership was asking every quarter:</p>
-          <p class="pull">Where are we, how bad is it, and what do we fix first?</p>
-          <p>Every screen, every component and every visual decision was tested against it: does this help an executive answer that question faster?</p>
+        <section id="constraints">
+          <span class="label">Constraints</span>
+          <h2>One month, no design system, and a framework too detailed to simplify away.</h2>
+          <ul class="checklist">
+            <li><strong>One month, one designer.</strong> I owned everything from reading the framework to the final prototype.</li>
+            <li><strong>No design system.</strong> The visual language, components and interaction model all had to be created from scratch.</li>
+            <li><strong>Stay faithful to the framework.</strong> Every pillar, stage and KPI had to stay visible; the design could organise the detail, not remove it.</li>
+            <li><strong>Time-poor, data-literate readers.</strong> Leaders needed answers at a glance, with no training.</li>
+          </ul>
         </section>
 
-        <section id="audit">
-          <span class="label">Discovery &amp; audit</span>
-          <h2>Honouring the structure instead of simplifying it away.</h2>
-          <p>The 19-page document contained six governance dimensions — Data Strategy, Ownership, Quality, Technology &amp; Architecture, Compliance &amp; Security, and Culture &amp; Literacy. Each had its own KPIs, maturity signals and business context. The six pillars became the navigational spine of the product: executives see all six at once on the overview, then drill into any one for the full picture.</p>
-          <figure>
-            <img src="../assets/img/dg-scope.webp" alt="Original project brief showing scope, key dimensions and dashboard requirements" width="1200" height="900" loading="lazy">
-            <figcaption>Original brief — scope, key dimensions and executive dashboard requirements.</figcaption>
-          </figure>
-
-          <h3>KPI framework — the raw material</h3>
-          <p>Before designing a single screen, I mapped every KPI from the source document alongside its description and maturity signal. This audit formed the foundation — understanding what to surface, what to collapse, and what the executive eye scans for first.</p>
-          <div class="figs fig-pair">
-            <figure>
-              <img src="../assets/img/dg-kpi-strategy.webp" alt="KPI slide: Data Strategy and Data Ownership" width="1200" height="900" loading="lazy">
-              <figcaption>Slide 11/19 — Strategy &amp; Ownership KPIs</figcaption>
-            </figure>
-            <figure>
-              <img src="../assets/img/dg-kpi-quality.webp" alt="KPI slide: Data Quality, Technology and Compliance" width="1200" height="900" loading="lazy">
-              <figcaption>Slide 12/19 — Quality, Tech &amp; Compliance KPIs</figcaption>
-            </figure>
-          </div>
-          <figure>
-            <img src="../assets/img/dg-kpi-culture.webp" alt="KPI slide: Culture and Literacy, plus executive KPI summary" width="1200" height="900" loading="lazy">
-            <figcaption>Slide 13/19 — Culture &amp; Literacy KPIs and executive KPI summary.</figcaption>
-          </figure>
-        </section>
-
-        <section id="pillars">
-          <span class="label">The six pillars</span>
-          <h2>A single source of truth, in six measurable parts.</h2>
-          <p>The framework was condensed into six pillars, each with defined KPIs and maturity signals.</p>
+        <section id="learned">
+          <span class="label">What I learned</span>
+          <h2>Leaders needed three answers: where are we, where are the gaps, what do we fix first.</h2>
+          <p>I went through the framework slide by slide and mapped every KPI to the signal it was meant to give. Talking it through with stakeholders, the same three questions kept coming up, so I made them the test for every screen.</p>
           <div class="cards">
-            <div class="card"><span class="n">01</span><strong>Data Strategy &amp; Policy</strong><p>Clarity and enforcement of governance policies across business domains.</p></div>
-            <div class="card"><span class="n">02</span><strong>Ownership &amp; Stewardship</strong><p>Roles and responsibilities across the full data lifecycle.</p></div>
-            <div class="card"><span class="n">03</span><strong>Quality, Metadata &amp; Lineage</strong><p>Accuracy, completeness, lineage tracking and cataloguing.</p></div>
-            <div class="card"><span class="n">04</span><strong>Technology &amp; Architecture</strong><p>Platforms, tools, frameworks and automation supporting governance.</p></div>
-            <div class="card"><span class="n">05</span><strong>Compliance &amp; Security</strong><p>Regulatory, privacy, GxP/GDPR and risk management alignment.</p></div>
-            <div class="card"><span class="n">06</span><strong>Data Culture &amp; Literacy</strong><p>Organisational awareness and data-driven decision-making.</p></div>
+            <div class="card"><span class="n">01</span><strong>Where are we?</strong><p>Answered by the overall maturity stage and a progress ring on the overview.</p></div>
+            <div class="card"><span class="n">02</span><strong>Where are the gaps?</strong><p>Answered by a heatmap of every business unit against every pillar.</p></div>
+            <div class="card"><span class="n">03</span><strong>What do we fix first?</strong><p>Answered by the Maturity Improvement Guide: the steps to reach the next stage.</p></div>
           </div>
         </section>
 
-        <section id="stages">
-          <span class="label">Maturity model</span>
-          <h2>Not just where you are — the path forward.</h2>
-          <p>The model runs across five progressive stages, from Initial/Ad hoc to Optimised. Each defines a clear capability threshold. This staircase became the visual backbone of the dashboard's stage indicator.</p>
-          <div class="stages">
-            <div class="stage"><span>Stage 1</span><strong>Initial / Ad hoc</strong><p>Unstructured, reactive, no formal accountability.</p></div>
-            <div class="stage"><span>Stage 2</span><strong>Developing</strong><p>Basic practices emerging but inconsistent.</p></div>
-            <div class="stage"><span>Stage 3</span><strong>Defined</strong><p>Standardised, documented, applied consistently.</p></div>
-            <div class="stage"><span>Stage 4</span><strong>Managed</strong><p>Integrated, monitored, driving data quality.</p></div>
-            <div class="stage"><span>Stage 5</span><strong>Optimised</strong><p>Fully embedded, leveraging advanced tech.</p></div>
+        <section id="model">
+          <span class="label">The model</span>
+          <h2>Six pillars and five stages became the map of the product.</h2>
+          <p>The framework's six pillars became the navigation, and its five stages became the scale every score is read against. Leaders see all six pillars on one screen, then open any pillar for detail.</p>
+          <div class="cards">
+            <div class="card"><span class="n">01</span><strong>Data Strategy &amp; Policy</strong><p>Are governance policies clear and followed?</p></div>
+            <div class="card"><span class="n">02</span><strong>Ownership &amp; Stewardship</strong><p>Does every dataset have an owner?</p></div>
+            <div class="card"><span class="n">03</span><strong>Quality, Metadata &amp; Lineage</strong><p>Is data accurate, documented and traceable?</p></div>
+            <div class="card"><span class="n">04</span><strong>Technology &amp; Architecture</strong><p>Do the tools support good governance?</p></div>
+            <div class="card"><span class="n">05</span><strong>Compliance &amp; Security</strong><p>Are regulations (GxP, GDPR) and risks covered?</p></div>
+            <div class="card"><span class="n">06</span><strong>Culture &amp; Literacy</strong><p>Do people use data to make decisions?</p></div>
           </div>
-          <figure>
-            <img src="../assets/img/dg-stages.webp" alt="Slide showing five maturity stages and four implementation steps" width="1200" height="900" loading="lazy">
-            <figcaption>Slide 4/19 — five maturity stages and four implementation steps.</figcaption>
-          </figure>
+          <div class="stages">
+            <div class="stage"><span>Stage 1</span><strong>Initial</strong><p>Ad hoc, reactive, no clear owners.</p></div>
+            <div class="stage"><span>Stage 2</span><strong>Developing</strong><p>Basic practices, applied unevenly.</p></div>
+            <div class="stage"><span>Stage 3</span><strong>Defined</strong><p>Standard, documented, consistent.</p></div>
+            <div class="stage"><span>Stage 4</span><strong>Managed</strong><p>Monitored and improving quality.</p></div>
+            <div class="stage"><span>Stage 5</span><strong>Optimised</strong><p>Fully embedded and automated.</p></div>
+          </div>
         </section>
 
         <section id="decisions">
-          <span class="label">Design decisions</span>
-          <h2>Executives don't read rows — they scan patterns.</h2>
-          <p><strong>Heatmap over table.</strong> Colour contrast communicates risk in milliseconds — a red cell at GSC / Data Quality tells a story before a single number is read.</p>
-          <p><strong>Donut for maturity.</strong> A partial arc reads as "in progress" far more intuitively than a number sitting alone.</p>
-          <p><strong>Filters that mirror the org.</strong> The drill-down hierarchy — Business Unit → Sub Business Unit → Function → Year — matches the client's actual org structure, not a generic taxonomy, so navigation felt native from day one.</p>
-          <p><strong>From diagnosis to direction.</strong> The Maturity Improvement Guide wasn't in the brief. Rather than stopping at diagnosis, I designed a stage-by-stage action roadmap inside the product, turning a reporting tool into a change-management instrument.</p>
+          <span class="label">Key decisions</span>
+          <h2>Three decisions shaped how leaders read the dashboard.</h2>
+
+          <h3>1. A heatmap shows risk before anyone reads a number.</h3>
+          <p><strong>Options:</strong> a table of KPI values, like the framework itself, or a colour-coded heatmap of units against pillars.</p>
+          <p><strong>Why the heatmap:</strong> colour shows the weak spots in one glance. An amber cell at Supply Chain × Data Quality tells the story before a single figure is read.</p>
+          <p><strong>Trade-off:</strong> exact values moved one click deeper, into the pillar screens and a downloadable table.</p>
+
+          <h3>2. The drill-down follows the client's own org chart.</h3>
+          <p><strong>Options:</strong> generic filters, or the client's real structure: Business Unit → Sub Business Unit → Function → Year.</p>
+          <p><strong>Why the org chart:</strong> leaders already think in these units, so they found their own team without learning a new map.</p>
+          <p><strong>Trade-off:</strong> the filters are tailored to this client; another client would need them remapped.</p>
+
+          <h3>3. The dashboard says what to fix next, not just what's wrong.</h3>
+          <p><strong>Options:</strong> stop at diagnosis, as the brief asked, or add a way forward.</p>
+          <p><strong>Why add it:</strong> the client's goal was improvement, and a score without a next step doesn't move anyone. I added the Maturity Improvement Guide, which wasn't in the brief, to turn a report into a plan.</p>
+          <p><strong>Trade-off:</strong> one more screen to design and keep up to date as the framework changes.</p>
         </section>
 
-        <section id="screens">
-          <span class="label">Final screens</span>
-          <h2>Self-service by design: no analyst, no PowerPoint.</h2>
-          <p>The delivered product covers the full ecosystem — the executive overview, six pillar drill-downs and a deep-dive policies view.</p>
+        <section id="iterations">
+          <span class="label">Iterations</span>
+          <h2>3–4 rounds of client feedback in a month sharpened the drill-down.</h2>
+          <p>I shared the prototype with the client after each round. Their feedback kept returning to three things: more ways to show improvement, a clearer presentation of results, and an easier path from the overview down to a single KPI.</p>
+          <p>Each round tightened that path, until a leader could go from the whole company to one function's metric in a few clicks. The final version was shared with the client and handed to developers.</p>
+        </section>
+
+        <section id="solution">
+          <span class="label">Solution</span>
+          <h2>One overview and six drill-downs that all work the same way.</h2>
           <figure>
             <img src="../assets/img/dg-main.webp" alt="Main dashboard: maturity stage, 40% donut, trend line, six pillar KPI cards and heatmap" width="1400" height="903" loading="lazy">
-            <figcaption>Overview — current stage, 40% progress donut, maturity trend across R&amp;D, Commercial, Global Functions and GSC, six pillar cards and the full heatmap.</figcaption>
+            <figcaption>The overview answers "where are we?" (stage and progress ring), "how are we trending?" (line chart per unit) and "where are the gaps?" (heatmap), on one screen.</figcaption>
           </figure>
 
-          <h3>Pillar drill-downs</h3>
-          <p>Every pillar follows the same pattern — a maturity gauge, a Sub Business Unit performance chart, and an All Metrics grid — so cross-pillar navigation is instantly learnable.</p>
+          <h3>Six pillar screens, one pattern</h3>
+          <p>Every pillar screen has the same three parts: a maturity gauge, a chart comparing units, and a grid of every metric. Learn one, and you can read all six.</p>
 
           <div class="screen">
-            <div><span class="label">Pillar 01</span><h3>Data Strategy</h3><p>Policy adoption, compliance rate, review frequency and council adherence. Stage 2 at 40% — clear room to improve for R&amp;D and GSC.</p></div>
+            <div><span class="label">Pillar 01</span><h3>Data Strategy</h3><p>Shows whether governance policies are adopted and reviewed, unit by unit. At Stage 2 (40%), R&amp;D and Global Supply Chain have the most room to improve.</p></div>
             <img src="../assets/img/dg-p1-strategy.webp" alt="Data Strategy pillar screen" width="1200" height="1094" loading="lazy">
           </div>
           <div class="screen">
-            <div><span class="label">Pillar 02</span><h3>Data Ownership</h3><p>Steward assignment, issue turnaround, stewardship coverage and training. At 25%, the lowest pillar — flagging accountability gaps in GSC and Commercial.</p></div>
+            <div><span class="label">Pillar 02</span><h3>Data Ownership</h3><p>Shows who owns which data and how fast issues get fixed. The lowest pillar (25%), pointing straight at accountability gaps in Supply Chain and Commercial.</p></div>
             <img src="../assets/img/dg-p2-ownership.webp" alt="Data Ownership pillar screen" width="1200" height="1312" loading="lazy">
           </div>
           <div class="screen">
-            <div><span class="label">Pillar 03</span><h3>Data Quality</h3><p>Dataset certification, recurring issues, lineage completeness and accuracy. Stage 3 at 55% — R&amp;D leads; GSC shows the widest gap on the metadata catalogue.</p></div>
+            <div><span class="label">Pillar 03</span><h3>Data Quality</h3><p>Shows how much data is certified, traceable and accurate. R&amp;D leads at Stage 3; Supply Chain has the widest gap in its data catalogue.</p></div>
             <img src="../assets/img/dg-p3-quality.webp" alt="Data Quality pillar screen" width="1200" height="1808" loading="lazy">
           </div>
           <div class="screen">
-            <div><span class="label">Pillar 04</span><h3>Technology &amp; Architecture</h3><p>Access provisioning time, tool integration, dataset reuse and self-service. Strong in R&amp;D but behind in GSC — pointing to tooling investment gaps.</p></div>
+            <div><span class="label">Pillar 04</span><h3>Technology &amp; Architecture</h3><p>Shows how quickly people get access to data and how much they can serve themselves. Strong in R&amp;D, behind in Supply Chain, a signal for tooling investment.</p></div>
             <img src="../assets/img/dg-p4-tech.webp" alt="Technology and Architecture pillar screen" width="1200" height="1090" loading="lazy">
           </div>
           <div class="screen">
-            <div><span class="label">Pillar 05</span><h3>Compliance &amp; Security</h3><p>GxP/GDPR lineage coverage, audit findings, access violations and classification. Per-metric charts across all four units surface exactly where to intervene.</p></div>
+            <div><span class="label">Pillar 05</span><h3>Compliance &amp; Security</h3><p>Shows audit findings, access violations and regulatory coverage (GxP for drug safety, GDPR for privacy) per unit, so leaders see exactly where to step in.</p></div>
             <img src="../assets/img/dg-p5-compliance.webp" alt="Data Compliance and Security pillar screen" width="1200" height="1572" loading="lazy">
           </div>
           <div class="screen">
-            <div><span class="label">Pillar 06</span><h3>Culture &amp; Literacy</h3><p>Employees trained, decision-adoption rate, satisfaction and forum engagement. R&amp;D leads training adoption; GSC lags on decision adoption.</p></div>
+            <div><span class="label">Pillar 06</span><h3>Culture &amp; Literacy</h3><p>Shows how many people are trained and how often data drives decisions. R&amp;D leads on training; Supply Chain lags on putting data to use.</p></div>
             <img src="../assets/img/dg-p6-culture.webp" alt="Data Culture and Literacy pillar screen" width="1200" height="1096" loading="lazy">
           </div>
 
-          <h3>Deep drill-down &amp; maturity guide</h3>
-          <p>Executives can drill into individual KPIs by business unit and function, download tabular reports, and open the Maturity Improvement Guide — a step-by-step roadmap to the next stage.</p>
+          <h3>From a gap to a plan</h3>
+          <p>Leaders can open any KPI by unit and function, download the table for their own reporting, and open the guide to see the steps to the next stage.</p>
           <div class="figs fig-pair">
             <figure>
               <img src="../assets/img/dg-drilldown.webp" alt="Global Supply Chain drill-down table" width="1200" height="773" loading="lazy">
-              <figcaption>GSC drill-down with downloadable report</figcaption>
+              <figcaption>Drill-down: every KPI for one unit, ready to download and share.</figcaption>
             </figure>
             <figure>
               <img src="../assets/img/dg-guide.webp" alt="Maturity Improvement Guide with stage-by-stage roadmap" width="1400" height="903" loading="lazy">
-              <figcaption>Maturity Improvement Guide</figcaption>
+              <figcaption>Maturity Improvement Guide: what to do to reach the next stage.</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="outcome">
           <span class="label">Outcome</span>
-          <h2>The 19-page PowerPoint was retired.</h2>
-          <p>I delivered a high-fidelity interactive Figma prototype covering the full ecosystem: the executive overview, six pillar drill-downs, a deep KPI table with download, and the Maturity Improvement Guide. Stakeholders validated the heatmap and six-pillar structure as significantly clearer than anything they had used before.</p>
-
-          <h3>What this shows about me</h3>
-          <div class="cards two">
-            <div class="card"><span class="n">01</span><strong>I can work with ambiguity</strong><p>From a 19-page technical document and no design system, I defined the IA, visual language and interaction model from scratch.</p></div>
-            <div class="card"><span class="n">02</span><strong>I design for real users</strong><p>Time-poor, data-literate, sceptical executives: instant scanning, no training required.</p></div>
-            <div class="card"><span class="n">03</span><strong>I think beyond the screen</strong><p>Diagnosis without direction has no business value — so I designed the roadmap feature unprompted.</p></div>
-            <div class="card"><span class="n">04</span><strong>I deliver end-to-end, solo</strong><p>Research, audit, IA, wireframes and hi-fi prototype in one month as the only designer.</p></div>
+          <h2>The final prototype went to the client and into development.</h2>
+          <p>I delivered an interactive Figma prototype covering the overview, six pillar screens, the KPI drill-down and the improvement guide. After 3–4 rounds of feedback, the client received the final version and the development team took it forward to build.</p>
+          <div class="stats">
+            <div class="stat"><b>19 → 1</b><span>slide framework turned into one dashboard</span></div>
+            <div class="stat"><b>6</b><span>pillars, each with its own drill-down screen</span></div>
+            <div class="stat"><b>3–4</b><span>rounds of client feedback</span></div>
+            <div class="stat"><b>1</b><span>month, as the only designer</span></div>
           </div>
+        </section>
+
+        <section id="reflection">
+          <span class="label">Reflection</span>
+          <h2>Next, I'd measure whether leaders act faster.</h2>
+          <p>The prototype was shaped by feedback, not by usage data. With more time, I'd watch leaders use the built dashboard, see which screens they open first, and measure how quickly they can name their top priority. I'd also test the heatmap with colour-blind users, since its colours carry most of the meaning.</p>
         </section>
       </article>
     </div>

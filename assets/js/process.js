@@ -1,6 +1,6 @@
 /* Process reveal — hovering a work image plays a short story of how that
    project was made. Every project has its own style:
-     Data Governance  19 slides fan out, then merge into one live dashboard
+     Data Governance  a 19-slide framework fans out, then merge into one live dashboard
      Bajaj            a purchase journey is mapped, extra steps are cut, a user glides through
      Nyay Setu        the chatbot script types itself, in Hindi and English
      KYC              a camera viewfinder frames a face, scans it, and verifies it
@@ -86,7 +86,7 @@
 
   var PROJECTS = {
     'data-governance': { cls: 'p-dg', steps: ['19 slides', 'Merge', '1 dashboard'],
-      svg: function () { return '<text class="dg-t1 pt" x="200" y="40" text-anchor="middle">19 slides every quarter…</text><text class="dg-t2 pt" x="200" y="40" text-anchor="middle">…one live dashboard</text>' + dgSlides() + dgBars() + '<circle class="dg-ring" pathLength="1" cx="314" cy="179" r="28"/>'; } },
+      svg: function () { return '<text class="dg-t1 pt" x="200" y="40" text-anchor="middle">A 19-slide framework…</text><text class="dg-t2 pt" x="200" y="40" text-anchor="middle">…one live dashboard</text>' + dgSlides() + dgBars() + '<circle class="dg-ring" pathLength="1" cx="314" cy="179" r="28"/>'; } },
     'bajaj-health-insurance': { cls: 'p-bj', steps: ['Map the journey', 'Cut steps', 'Final UI'], svg: bj },
     'nyay-setu': { cls: 'p-ns', steps: ['Script the chat', 'Hindi + English', 'Final UI'], svg: ns },
     'kyc-journey': { cls: 'p-ky', steps: ['Frame', 'Scan', 'Verified'], svg: kyc },
