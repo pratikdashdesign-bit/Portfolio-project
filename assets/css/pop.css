@@ -515,3 +515,4 @@ h2[tabindex="-1"]:focus { outline: none; }
   .gm-sub { display: none; }
   .th-build i { width: 16px; } .th-line svg { width: 34px; } .th-mix i { width: 18px; height: 18px; }
 }
+figure.phones { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: center; } figure.phones figcaption { margin-top: 0; }

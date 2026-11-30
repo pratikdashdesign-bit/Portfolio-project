@@ -52,14 +52,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           Back to all work
         </a>
-        <p class="eyebrow">Identity Verification · FinTech · Bajaj Finance</p>
+        <p class="eyebrow">Identity verification · Fintech · Bajaj Finance</p>
         <h1>KYC Journey Redesign</h1>
-        <p class="cs-lead">KYC is a critical step in loan onboarding, where people verify their identity with face verification and document validation. This redesign set out to improve usability, reduce drop-offs and build confidence during verification — and ultimately lift loan conversion.</p>
+        <p class="cs-lead">Loan applicants were dropping out at the identity check (KYC), the step that stands between them and their loan. In one week, I redesigned face and document verification around live, step-by-step guidance, with targets of 18–22% more completed checks and 25% fewer drop-offs.</p>
         <dl class="cs-meta">
-          <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+          <div><dt>My role</dt><dd>UI/UX Designer: problem framing, flows, UI and prototype</dd></div>
           <div><dt>Company</dt><dd>Bajaj Finance</dd></div>
           <div><dt>Timeline</dt><dd>1 week</dd></div>
-          <div><dt>Tools</dt><dd>Figma, prototyping, design system components</dd></div>
+          <div><dt>Platform</dt><dd>Mobile app (loan onboarding)</dd></div>
+          <div><dt>Tools</dt><dd>Figma, existing design system components</dd></div>
         </dl>
         <figure class="cs-cover">
           <img src="../assets/img/kyc-hero.webp" alt="KYC Journey Redesign cover showing verification screens" width="1600" height="840">
@@ -72,40 +73,56 @@
         <p>On this page</p>
         <ol>
           <li><a href="#problem">Problem</a></li>
-          <li><a href="#research">Market research</a></li>
-          <li><a href="#personas">Who we talked to</a></li>
-          <li><a href="#goals">Design goals</a></li>
-          <li><a href="#business">Business view</a></li>
-          <li><a href="#fixed">Old vs new</a></li>
-          <li><a href="#screens">Screens</a></li>
-          <li><a href="#prototype">Prototype</a></li>
-          <li><a href="#summary">Summary</a></li>
+          <li><a href="#impact">Why it matters</a></li>
+          <li><a href="#constraints">Constraints</a></li>
+          <li><a href="#people">Who it's for</a></li>
+          <li><a href="#decisions">Key decisions</a></li>
+          <li><a href="#fixed">Before → after</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#reflection">Reflection</a></li>
         </ol>
       </aside>
 
       <article class="cs-body">
         <section id="problem">
-          <span class="label">Problem statement</span>
-          <h2>People were dropping out at the most important step.</h2>
-          <p>The existing KYC experience had several usability problems:</p>
+          <span class="label">Problem</span>
+          <h2>People were quitting loan applications at the identity check.</h2>
+          <p><strong>KYC ("know your customer") is the identity check every lender must run: a live face scan and a document upload.</strong> In Bajaj Finance's loan app it sat right before approval, and some applicants gave up there because it felt uncertain or complex.</p>
           <ul class="checklist">
-            <li>Instruction-heavy screens created cognitive overload before verification even began.</li>
-            <li>Users lacked clear reassurance about security and privacy.</li>
-            <li>Static instructions didn't help during real-time verification.</li>
-            <li>Weak visual hierarchy made the next step hard to see.</li>
-            <li>Some users abandoned the process because it felt uncertain or complex.</li>
+            <li>Long instruction screens overloaded people before verification even started.</li>
+            <li>Static instructions didn't help in the moment, while the camera was running.</li>
+            <li>There was little reassurance about privacy and how the data would be used.</li>
+            <li>Weak visual hierarchy made the next step hard to spot.</li>
           </ul>
         </section>
 
-        <section id="research">
-          <span class="label">Market research</span>
-          <h2>KYC completion is onboarding conversion.</h2>
-          <p>In digital lending, KYC completion directly drives onboarding conversion. People expect fast, frictionless identity verification, and poor UX during compliance steps sharply increases drop-off. Improving KYC was essential to raise successful onboarding, reduce support dependency and strengthen brand trust.</p>
+        <section id="impact">
+          <span class="label">Why it matters</span>
+          <h2>Every drop-off at this step is a lost loan.</h2>
+          <p>In digital lending, finishing KYC is finishing onboarding. A person who quits here has already chosen the loan, so each drop-off is lost revenue, and each failed attempt can turn into a support call.</p>
+          <div class="cards">
+            <div class="card"><strong>Loan conversion</strong><p>Less friction means more completed applications.</p></div>
+            <div class="card"><strong>First-attempt success</strong><p>Better guidance means fewer failures and retries.</p></div>
+            <div class="card"><strong>Support load</strong><p>Clear errors mean fewer "my KYC failed" calls.</p></div>
+          </div>
         </section>
 
-        <section id="personas">
-          <span class="label">Who we talked to</span>
-          <h2>Two people, both afraid of getting it wrong.</h2>
+        <section id="constraints">
+          <span class="label">Constraints</span>
+          <h2>One week, a compliance step that can't be skipped, and an existing design system.</h2>
+          <ul class="checklist">
+            <li><strong>One week</strong> from problem to prototype.</li>
+            <li><strong>Regulated step.</strong> The face scan and document check had to stay; the design could only change how they feel.</li>
+            <li><strong>Existing design system.</strong> New screens were built from the app's components so they could ship without a visual overhaul.</li>
+            <li><strong>Mobile camera in real life:</strong> poor light, shaky hands and nervous first-time users.</li>
+          </ul>
+        </section>
+
+        <section id="people">
+          <span class="label">Who it's for</span>
+          <h2>Two first-time users, both afraid of getting it wrong.</h2>
+          <p>One is new to loans, the other new to digital apps. Both fear making a mistake on camera, and both worry about their identity data.</p>
           <div class="personas">
             <div class="persona">
               <div class="persona-head"><span class="persona-av">R</span><div><strong>Rajat Sharma, 27</strong><span>Freelance graphic designer · Pune</span></div></div>
@@ -132,33 +149,37 @@
           </div>
         </section>
 
-        <section id="goals">
-          <span class="label">Design goals</span>
-          <h2>Faster, clearer and more trustworthy.</h2>
-          <ul class="checklist">
-            <li><strong>Reduce cognitive load</strong> by simplifying instructions and content structure.</li>
-            <li><strong>Improve first-attempt success</strong> with guided interactions during verification.</li>
-            <li><strong>Build trust</strong> with clear privacy and security messaging.</li>
-            <li><strong>Minimise drop-offs</strong> by streamlining the KYC flow.</li>
-            <li><strong>Improve clarity</strong> with progress indicators and actionable feedback.</li>
-          </ul>
-        </section>
+        <section id="decisions">
+          <span class="label">Key decisions</span>
+          <h2>Three decisions turned a test into a guided conversation.</h2>
 
-        <section id="business">
-          <span class="label">Stakeholder &amp; business perspective</span>
-          <h2>Every fix maps to a business number.</h2>
-          <div class="cards">
-            <div class="card"><strong>Loan conversion</strong><p>Less friction in KYC directly increases completed loan applications.</p></div>
-            <div class="card"><strong>Fewer drop-offs</strong><p>A simpler experience stops people abandoning mid-process.</p></div>
-            <div class="card"><strong>First-attempt success</strong><p>Better guidance reduces failures and repeat attempts.</p></div>
-            <div class="card"><strong>Less support load</strong><p>Clear instructions and error feedback cut KYC support calls.</p></div>
-            <div class="card"><strong>Trust &amp; compliance</strong><p>Transparent privacy messaging builds credibility while meeting regulation.</p></div>
-          </div>
+          <h3>1. Guide the face live, instead of rejecting the photo afterwards.</h3>
+          <p><strong>Before:</strong> a static checklist of instructions, read before the camera opened, that gave no help during the scan itself.</p>
+          <p><strong>Choice:</strong> an oval that turns green and says "Looks good" when the face is aligned, with real-time cues while the camera runs.</p>
+          <p><strong>Trade-off:</strong> live feedback needs more engineering than rewriting instructions, but it fixes mistakes before they become failures.</p>
+          <figure class="phones">
+            <img src="../assets/img/kyc-face.webp" alt="Face aligned inside a green oval with the message Looks Good" width="600" height="1299" loading="lazy">
+            <figcaption>Live alignment: people know they've got it right before the photo is taken.</figcaption>
+          </figure>
+
+          <h3>2. Say why it's safe before asking for the camera.</h3>
+          <p><strong>Before:</strong> little reassurance about privacy, at the exact moment people were asked to share their face and ID.</p>
+          <p><strong>Choice:</strong> short privacy-focused microcopy right where permission is requested, and minimal instructions up front instead of a wall of text.</p>
+          <p><strong>Trade-off:</strong> fewer upfront instructions, so guidance has to appear in context at each step.</p>
+          <figure class="phones">
+            <img src="../assets/img/kyc-camera.webp" alt="Camera permission prompt inside the face verification frame" width="600" height="1299" loading="lazy">
+            <figcaption>Camera permission asked inside the verification frame, with the reason in plain words.</figcaption>
+          </figure>
+
+          <h3>3. Turn every error into the next step.</h3>
+          <p><strong>Before:</strong> generic error messages that said something failed, but not what to do.</p>
+          <p><strong>Choice:</strong> specific errors with retry guidance, plus a step-based progress indicator so people always know how far they are from done.</p>
+          <p><strong>Trade-off:</strong> more error states to design and write, one for each way the check can fail.</p>
         </section>
 
         <section id="fixed">
-          <span class="label">What we fixed</span>
-          <h2>From old to new.</h2>
+          <span class="label">Before → after</span>
+          <h2>Six changes, from instruction overload to a guided flow.</h2>
           <table class="compare">
             <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
             <tbody>
@@ -172,42 +193,41 @@
           </table>
         </section>
 
-        <section id="screens">
-          <span class="label">Updated screen design</span>
-          <h2>Guided flows with real-time face alignment.</h2>
-          <p>A refreshed, mobile-first experience that simplifies identity verification with guided flows and live face alignment cues.</p>
+        <section id="solution">
+          <span class="label">Solution</span>
+          <h2>A guided check that shows people what to fix before they fail.</h2>
           <figure>
             <img src="../assets/img/kyc-screens.webp" alt="Full KYC screen set: help and support, face verification with alignment guidance, document upload and success confirmation" width="1780" height="800" loading="lazy">
-            <figcaption>The full KYC verification screen set.</figcaption>
+            <figcaption>The full flow: help when stuck, live face alignment, document upload and a clear success state.</figcaption>
           </figure>
-          <div class="phones kyc-phones">
-            <img src="../assets/img/kyc-camera.webp" alt="Camera permission prompt inside the face verification frame" width="600" height="1299" loading="lazy">
-            <img src="../assets/img/kyc-face.webp" alt="Face aligned inside a green oval with the message Looks Good" width="600" height="1299" loading="lazy">
+          <figure class="phones">
             <img src="../assets/img/kyc-success.webp" alt="KYC verification successful screen" width="600" height="1299" loading="lazy">
-          </div>
-        </section>
-
-        <section id="prototype">
-          <span class="label">Prototyping</span>
-          <h2>Validated end to end before build.</h2>
-          <p>Interactive prototypes validated the new flows, tested usability and made sure the experience held up across devices before development.</p>
+            <figcaption>The end of the check says clearly that it worked, so nobody wonders whether to try again.</figcaption>
+          </figure>
+          <h3>Prototype</h3>
+          <p>I built an interactive prototype to test the new flow end to end and check that it held up across devices before development.</p>
           <div class="video-phone">
             <video src="../assets/video/kyc-prototype.mp4" poster="../assets/img/kyc-face.webp" controls muted playsinline preload="none" width="754" height="1632" aria-label="KYC prototype walkthrough"></video>
           </div>
         </section>
 
-        <section id="summary">
-          <span class="label">Summary</span>
-          <h2>Less friction at the critical onboarding step.</h2>
-          <p>Simpler instructions, guided interactions and better error feedback were designed to raise completion and reduce drop-offs during this critical stage.</p>
-          <h3>Target UX improvements</h3>
+        <section id="outcome">
+          <span class="label">Outcome</span>
+          <h2>Targets: more people finish KYC on the first try.</h2>
+          <p>These are the targets set for the redesign, not measured results.</p>
           <div class="stats">
             <div class="stat"><b>+18–22%</b><span>target increase in KYC completion rate</span></div>
             <div class="stat"><b>−25%</b><span>target reduction in drop-offs at the verification step</span></div>
-            <div class="stat"><b>−30%</b><span>target reduction in time to first action</span></div>
             <div class="stat"><b>+20%</b><span>target improvement in first-attempt verification success</span></div>
+            <div class="stat"><b>−30%</b><span>target reduction in time to first action</span></div>
             <div class="stat"><b>−15%</b><span>target reduction in KYC-related support queries</span></div>
           </div>
+        </section>
+
+        <section id="reflection">
+          <span class="label">Reflection</span>
+          <h2>Next, I'd test it where KYC really fails: low light and low-end phones.</h2>
+          <p>One week was enough to fix the flow, not to prove it. Next, I'd test the live guidance with first-time users on budget phones in poor light, and track where people still drop off, so the targets above become measured results.</p>
         </section>
       </article>
     </div>
