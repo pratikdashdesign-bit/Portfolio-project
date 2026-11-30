@@ -138,17 +138,20 @@
   openers.forEach(function (b) {
     b.addEventListener('click', function () {
       last = b; dlg.showModal();
-      var first = dlg.querySelector('.bs-piece:not(.placed)') || dlg.querySelector('.bs-enter');
+      var first = dlg.querySelector('.gm-tile[aria-selected="true"]') || dlg.querySelector('.bs-piece:not(.placed)');
       if (first) first.focus();
+      document.dispatchEvent(new CustomEvent('games:open'));
     });
   });
   dlg.querySelector('.dlg-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // backdrop
   dlg.addEventListener('close', function () { if (last) last.focus(); });
-  dlg.querySelector('.bs-enter').addEventListener('click', function (e) {
-    e.preventDefault(); last = null; dlg.close();
-    var w = document.getElementById('work'); if (w) w.scrollIntoView();
-    var h = w && w.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  dlg.querySelectorAll('.bs-enter, .gm-enter').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); last = null; dlg.close();
+      var w = document.getElementById('work'); if (w) w.scrollIntoView();
+      var h = w && w.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    });
   });
 })();
 
