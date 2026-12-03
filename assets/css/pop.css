@@ -534,3 +534,11 @@ figure.phones { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-it
 .contact-row .btn-primary, .contact-row .btn-primary:hover { background: #141414; color: #ffffff; }
 :root[data-palette="cobalt"] .contact-row .btn-primary, :root[data-palette="cobalt"] .contact-row .btn-primary:hover { background: #2f4bff; color: #ffffff; }
 .contact-row .contact-mail { font-size: clamp(19px, 5.2vw, 44px); overflow-wrap: normal; word-break: normal; }
+
+/* ---------- Contact, centred: heading + card share the page's centre line ---------- */
+.contact > .wrap > .eyebrow, .contact h2 { text-align: center; }
+.contact h2 { margin-inline: auto; }
+.contact-row { max-width: none; width: 100%; justify-items: center; text-align: center; margin-inline: auto; }
+.contact-card-label { margin-bottom: -8px; }
+.contact-row .contact-links { justify-content: center; }
+@media (max-width: 520px) { .contact-row .contact-links { flex-direction: column; align-items: stretch; } .contact-row .contact-links .btn { justify-content: center; } }
