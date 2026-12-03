@@ -542,3 +542,9 @@ figure.phones { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-it
 .contact-card-label { margin-bottom: -8px; }
 .contact-row .contact-links { justify-content: center; }
 @media (max-width: 520px) { .contact-row .contact-links { flex-direction: column; align-items: stretch; } .contact-row .contact-links .btn { justify-content: center; } }
+
+/* ---------- Contact card: see-through, so the section's dots show; outline only ---------- */
+.contact-row { background: transparent; color: var(--contact-fg); border-color: var(--contact-fg); box-shadow: none; border-style: solid; }
+.contact-card-label, .contact-row .contact-mail, .contact-row .contact-mail:hover { color: var(--contact-fg); }
+.contact-row .contact-links { border-top-color: var(--contact-fg); border-top-style: dashed; }
+.contact .site-footer { margin-top: clamp(48px, 7vw, 88px); }
